@@ -106,24 +106,13 @@ PRODUCTS.forEach(function(p, i){
   grid.appendChild(el);
 });
 </script>
-<!-- StatCounter - invisible visitor tracking -->
-<script type="text/javascript">
-var sc_project=13383651;
-var sc_invisible=1;
-var sc_security="9b9e3508";
-var sc_remove_link=1;
-</script>
-<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
-<noscript><div class="statcounter"><img class="statcounter" src="https://c.statcounter.com/13383651/0/9b9e3508/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></div></noscript>
-<!-- End Statcounter -->
-
 <script>
 (function(){
-  var grid = document.getElementById('grid');
-  if (!grid) return;
-  grid.addEventListener('click', function(event){
-    var button = event.target.closest('a.btn');
-    if (!button || !grid.contains(button)) return;
+  document.addEventListener('click', function(event){
+    var target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    var button = target.closest('#grid a.btn');
+    if (!button) return;
     var card = button.closest('.card');
     var productName = card && card.querySelector('.name');
     if (!productName) return;
@@ -140,5 +129,16 @@ var sc_remove_link=1;
   }, true);
 })();
 </script>
+<!-- StatCounter - invisible visitor tracking -->
+<script type="text/javascript">
+var sc_project=13383651;
+var sc_invisible=1;
+var sc_security="9b9e3508";
+var sc_remove_link=1;
+</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><img class="statcounter" src="https://c.statcounter.com/13383651/0/9b9e3508/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></div></noscript>
+<!-- End Statcounter -->
+
 </body>
 </html>
